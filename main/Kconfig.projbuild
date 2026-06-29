@@ -465,3 +465,31 @@ menu "Squeezelite-ESP32"
         help
             This is the command to run when starting the device
 endmenu
+
+menu "Aegis Security Telemetry"
+    comment "On-device security telemetry posted to the Xerovolt Aegis API."
+    comment "These seed defaults; runtime values live in NVS keys aegis_en/aegis_url/aegis_key/aegis_hmac/aegis_int."
+    config AEGIS_API_URL
+        string "Aegis API base URL (https://...)"
+        default "https://aegis-api.example.run.app"
+        help
+            Base URL of the Aegis API. The service POSTs to <url>/v1/telemetry.
+            Overridable at runtime via the NVS key 'aegis_url'.
+    config AEGIS_DEVICE_API_KEY
+        string "Device API key (from /v1/devices/register)"
+        default "dev_xxx"
+        help
+            Per-device API key returned once by POST /v1/devices/register.
+            Sent as 'Authorization: Bearer ...'. Overridable via NVS key 'aegis_key'.
+    config AEGIS_DEVICE_HMAC_KEY
+        string "Device telemetry HMAC key (from /v1/devices/register)"
+        default "deadbeef"
+        help
+            Per-device HMAC key used to sign the raw telemetry body
+            (X-Aegis-Signature). Overridable via NVS key 'aegis_hmac'.
+    config AEGIS_POST_INTERVAL_S
+        int "Telemetry POST interval (seconds)"
+        default 10
+        help
+            Seconds between telemetry posts. Overridable via NVS key 'aegis_int'.
+endmenu
