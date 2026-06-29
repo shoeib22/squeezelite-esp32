@@ -1,0 +1,8 @@
+# Name,   Type, SubType, Offset,  Size, Flags
+# Single-firmware layout: ota_0 at 0x10000 (3MB), ota_1 for OTA updates (3MB)
+nvs,      data, nvs,     0x9000,  0x4000,
+otadata,  data, ota,     0xD000,  0x2000,
+phy_init, data, phy,     0xF000,  0x1000,
+ota_0,    app,  ota_0,   0x10000, 0x300000,
+ota_1,    app,  ota_1,   0x310000, 0x300000,
+settings, data, nvs,     0x610000, 0x10000,
